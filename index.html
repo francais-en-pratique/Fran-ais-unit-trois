@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercices de français A1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#202637;font:16px/1.55 Arial,sans-serif}
+main{max-width:980px;margin:28px auto;padding:0 16px}.intro{background:#fff;border:1px solid #dce2ee;border-radius:14px;padding:18px;margin-bottom:18px}
+section{background:#fff;border:1px solid #dce2ee;border-radius:14px;padding:20px;margin:16px 0;scroll-margin-top:12px}
+h1{font-size:25px;margin:0 0 8px}h2{font-size:20px;margin:0 0 12px;color:#294b91}
+.instructions{margin:7px 0 12px}.choices{font-weight:600;color:#394b70;margin:8px 0 14px}
+ol{padding-left:28px;margin:10px 0}li{padding:5px 0}
+.answer{display:inline-block;vertical-align:baseline;width:94px;max-width:100%;height:29px;padding:2px 6px;border:1px solid #aeb9cc;border-radius:5px;background:#fff;color:#172033;font:inherit;font-size:15px;line-height:1.2}
+.answer.short{width:70px}.answer.medium{width:112px}.answer.long{width:260px}
+.answer:focus{outline:2px solid #8ba8ed;border-color:#5277ca}
+.answer.correct{border:2px solid #16834b;background:#e9f7ef}.answer.wrong{border:2px solid #c43d42;background:#fff0f0}
+.check{margin-top:14px;border:0;border-radius:7px;background:#3657a7;color:white;padding:9px 16px;font-size:15px;cursor:pointer}
+.result{display:inline-block;margin-left:10px;font-weight:600}.good{color:#16834b}.bad{color:#b52e35}
+.note{font-size:13px;color:#667085;margin-top:12px}
+@media(max-width:600px){section{padding:14px}.answer.long{width:180px}}
+</style>
+</head>
+<body><main>
+<div class="intro"><h1>Exercices de français — A1</h1><p>Complétez les réponses directement dans les petites cases, puis cliquez sur « Vérifiez mes réponses » à la fin de chaque partie.</p></div>
+<div id="exercises"></div>
+</main>
+<script>
+const sections = [
+{title:"A.", instruction:"Complétez les phrases avec les mots appropriés :", choices:"Un paquet de / une boîte de / un sac de / un morceau de / un tube de / un pot de / une tablette de / une bouteille d’ / une barquette de / une botte de", items:[
+["J'achète ___ biscuits au supermarché.","un paquet de"],["Elle prend ___ petits pois.","une boîte de"],["Nous achetons ___ pommes de terre.","un sac de"],["Je voudrais ___ fromage.","un morceau de"],["Il achète ___ mayonnaise.","un tube de"],["Tu prends ___ miel.","un pot de"],["Elle mange ___ chocolat.","une tablette de"],["Nous avons ___ huile dans la cuisine.","une bouteille d’"],["Je voudrais ___ fraises.","une barquette de"],["Il achète ___ radis.","une botte de"]]},
+{title:"B.",instruction:"Complétez les phrases avec les articles partitifs : Du, de la, de l’, des",items:[
+["Elle prend ___ riz.","du"],["Vous achetez ___ confiture.","de la"],["Je voudrais ___ beurre.","du"],["Ils prennent ___ tomates.","des"],["Elle achète ___ farine.","de la"],["Nous avons ___ olives.","des"],["Tu prends ___ thon.","du"],["Il achète ___ crème fraîche.","de la"],["Je voudrais ___ jambon.","du"],["Elle achète ___ carottes.","des"]]},
+{title:"C.",instruction:"Complétez les phrases avec les mots appropriés :",choices:"Une boîte de / un sac de / une tablette de / une bouteille d’/ une botte de / une part de / une douzaine d’/ un kilo de / une demi-livre de/ une bouteille de",items:[
+["Je voudrais ___ radis.","une botte de"],["Elle achète ___ haricots verts.","un sac de"],["Nous prenons ___ beurre.","une demi-livre de"],["Il achète ___ jus de pomme.","une bouteille de"],["Je voudrais ___ huile.","une bouteille d’"],["Elle mange ___ tarte.","une part de"],["Nous achetons ___ œufs.","une douzaine d’"],["Tu prends ___ pommes.","un kilo de"],["Il achète ___pomme de terre.","un sac de"],["Je voudrais ___chocolat.","une tablette de"]]},
+{title:"D.",instruction:"Complétez les phrases avec les articles partitifs : Du, de la, de l’, des",items:[
+["Elle boit ___ raisins.","des"],["Nous achetons ___ fraises.","des"],["Il prend ___ fromage.","du"],["Je voudrais ___ crème.","de la"],["Elle achète ___ bananes.","des"],["Nous prenons ___ tomates.","des"],["Il boit ___ jus de fruits.","du"],["Je mange ___ gâteau.","du"],["Tu achètes ___ citrons.","des"],["Elle prend ___ courgettes.","des"]]},
+{title:"E.",instruction:"Complétez les phrases avec les mots appropriés :",choices:"Combien de / un peu de / trop de / trop de / assez de / un peu d’ / combien d’ / assez de / combien de / un peu plus de",items:[
+["Il y a ___ pommes dans le panier ? Je voudrais en acheter, mais je ne sais pas quelle quantité il reste.","combien de"],["Je voudrais ___ sucre dans mon café, juste 3 grammes.","un peu de"],["Tu mets ___ sel dans la soupe ! Elle est beaucoup trop salée.","trop de"],["Consommer ___ sucre est mauvais pour la santé. Il vaut mieux limiter sa consommation.","trop de"],["Elle mange ___ légumes. Ses repas sont équilibrés et elle en consomme en quantité suffisante.","assez de"],["Je voudrais ___ eau, s'il vous plaît. Juste un petit verre.","un peu d’"],["Tu as ___ œufs dans le réfrigérateur ? J'en ai besoin pour préparer un gâteau et je ne sais pas combien il en reste.","combien d’"],["Il y a ___ biscuits dans la boîte : nous pouvons tous en manger et il en restera encore.","assez de"],["Nous avons ___ pain pour le dîner ? Je voudrais savoir quelle quantité il nous reste.","combien de"],["Cette soupe n'est pas assez salée. Ajoute ___ sel, s'il te plaît.","un peu plus de"]]},
+{title:"F.",instruction:"Complétez chaque phrase avec l'expression qui convient :",choices:"Beaucoup de · un peu de · assez de · trop de · peu de · un peu plus de · un peu moins de · combien de",items:[
+["Je voudrais ___ fromage que toi. Tu as 100 grammes et moi, je voudrais 150 grammes.","un peu plus de"],["Elle prend ___ café que son frère. Son frère boit trois tasses par jour et elle en boit seulement une.","un peu moins de"],["Pour préparer ce gâteau, il faut ___ beurre. La recette indique 200 grammes.","assez de"],["___ bouteilles d'eau est-ce que vous achetez pour la fête ? Nous devons préparer les boissons pour 20 personnes.","combien de"],["Il y a ___ clients au marché aujourd'hui. Les magasins sont pleins et les vendeurs sont très occupés.","beaucoup de"],["Je prends ___ pommes que prévu. Je voulais en acheter dix, mais j'en achète seulement huit.","un peu moins de"],["Nous avons ___ oranges pour tout le monde. Chaque personne peut en manger deux.","assez de"],["Tu veux ___ jus de fruits ? Je peux t'en servir un petit verre.","un peu de"],["Il y a ___ viande dans le réfrigérateur. Il ne reste qu'un tout petit morceau.","peu de"],["Elle achète ___ pommes de terre pour la semaine. Elle en achète dix kilos pour sa famille.","beaucoup de"]]},
+{title:"G.",instruction:"Complétez les phrases avec un article indéfini (un, une, des) :",items:[
+["J'achète ___ pomme au marché.","une"],["Elle prend ___ citron.","un"],["Nous achetons ___ bouteilles d'eau.","des"],["Il mange ___ sandwich.","un"],["Tu prends ___ salade ?","une"],["Je voudrais ___ tasse de café.","une"],["Elle achète ___ fraises.","des"],["Nous avons ___ carafe sur la table.","une"],["Il commande ___ steak-frites.","un"],["Tu veux ___ orange ?","une"]]},
+{title:"H.",instruction:"Complétez les phrases avec un article indéfini (un, une, des) :",items:[
+["Elle prend ___ assiette.","une"],["Je voudrais ___ verre d'eau.","un"],["Ils achètent ___ tomates.","des"],["Nous avons ___ gâteau au chocolat.","un"],["Il commande ___ dessert.","un"],["Tu achètes ___ bouteille de lait.","une"],["Elle prend ___ biscuits.","des"],["Je voudrais ___ tasse de thé.","une"],["Nous achetons ___ pommes de terre.","des"],["Il mange ___ banane.","une"]]},
+{title:"I.",instruction:"Complétez les phrases avec un article indéfini (un, une, des) :",items:[
+["Tu as ___ frère ?","un"],["Elle achète ___ cadeau.","un"],["Nous prenons ___ menus.","des"],["Je voudrais ___ fourchette.","une"],["Il achète ___ journal.","un"],["Vous avez ___ table libre ?","une"],["Elle commande ___ pizza.","une"],["Tu prends ___ fraises ?","des"],["Ils achètent ___ œufs.","des"],["Je voudrais ___ tarte aux fraises.","une"]]},
+{title:"J.",instruction:"Complétez les phrases avec un article partitif (du, de la, de l’, des)",items:[
+["Je bois ___ eau.","de l’"],["Elle mange ___ fromage.","du"],["Nous achetons ___ lait.","du"],["Tu prends ___ sucre ?","du"],["Il mange ___ viande.","de la"],["Je voudrais ___ huile d'olive.","de l’"],["Elle boit ___ jus de fruits.","du"],["Nous mangeons ___ salade.","de la"],["Tu prends ___ café ?","du"],["Il mange ___ soupe.","de la"]]},
+{title:"K.",instruction:"Complétez les phrases avec un article partitif (du, de la, de l’, des)",items:[
+["Je voudrais ___ thé.","du"],["Elle achète ___ farine.","de la"],["Nous prenons ___ beurre.","du"],["Tu manges ___ chocolat ?","du"],["Il boit ___ eau minérale.","de l’"],["Je mange ___ riz.","du"],["Elle prend ___ confiture.","de la"],["Nous achetons ___ miel.","du"],["Tu veux ___ crème ?","de la"],["Il mange ___ poisson.","du"]],numbers:["91","92","93","94","95","96","97","98","99","100"]},
+{title:"L.",instruction:"Complétez les phrases avec un article partitif (du, de la, de l’, des)",items:[
+["Je voudrais ___ mayonnaise.","de la"],["Elle boit ___ lait.","du"],["Nous mangeons ___ pain.","du"],["Tu prends ___ glace ?","de la"],["Il achète ___ eau gazeuse.","de l’"],["Je mange ___ poulet.","du"],["Elle prend ___ moutarde.","de la"],["Nous achetons ___ café.","du"],["Tu veux ___ soupe de légumes ?","de la"],["Il boit ___ sirop.","du"]]},
+{title:"M.",instruction:"Complétez les phrases négatives avec pas de ou pas d'.",sub:"(Les articles indéfinis à la forme négative) :",items:[
+["Est-ce que tu achètes une pomme ? Non, je n'achète ___.","pas de"],["Est-ce qu'elle prend un citron ? Non, elle ne prend ___.","pas de"],["Est-ce que vous avez des bouteilles ? Non, nous n'avons ___.","pas de"],["Est-ce qu'il mange un sandwich ? Non, il ne mange ___.","pas de"],["Est-ce que tu veux une salade ? Non, je ne veux ___ salade.","pas de"],["Est-ce que tu commandes un café ? Non, je ne commande ___.","pas de"],["Est-ce qu'elle achète des fraises ? Non, elle n'achète ___.","pas de"],["Est-ce que vous avez une carafe ? Non, nous n'avons ___.","pas de"],["Est-ce qu'il commande un dessert ? Non, il ne commande ___.","pas de"],["Est-ce que tu achètes une bouteille de lait ? Non, je n'achète ___.","pas de"]]},
+{title:"N.",instruction:"Complétez les phrases négatives avec pas de ou pas d'.",sub:"(Les articles indéfinis à la forme négative)",items:[
+["Est-ce qu'elle prend des biscuits ? Non, elle ne prend ___.","pas de"],["Est-ce que tu voudrais un verre d'eau ? Non, je ne voudrais ___.","pas de"],["Est-ce qu'ils achètent des tomates ? Non, ils n'achètent ___.","pas de"],["Est-ce que vous avez un gâteau ? Non, nous n'avons ___.","pas de"],["Est-ce qu'il prend une assiette ? Non, il ne prend ___.","pas de"]]},
+{title:"O.",instruction:"Complétez les phrases négatives avec pas de ou pas d'.",sub:"(Les articles partitifs à la forme négative)",items:[
+["Je ne bois ___ eau.","pas d’"],["Elle ne mange ___ fromage.","pas de"],["Nous n’achetons ___ lait.","pas de"],["Tu ne prends ___ sucre.","pas de"],["Il ne mange ___ viande.","pas de"],["Je ne voudrais ___ huile.","pas d’"],["Elle ne boit ___ jus de fruits.","pas de"],["Nous ne mangeons ___ salade.","pas de"],["Tu ne prends ___ café.","pas de"],["Il ne mange ___ soupe.","pas de"],["Je ne bois ___ thé.","pas de"],["Elle n’achète ___ farine.","pas de"],["Nous ne prenons ___ beurre.","pas de"],["Tu ne manges ___ chocolat.","pas de"],["Il ne boit ___ eau minérale.","pas d’"]]},
+{title:"P.",instruction:"Transformer les phrases à la forme négative :",full:true,items:[
+["J'achète une pomme.","Je n'achète pas de pomme."],["Elle prend des fraises.","Elle ne prend pas de fraises."],["Nous avons du lait.","Nous n'avons pas de lait."],["Il mange de la viande.","Il ne mange pas de viande."],["Tu bois de l'eau.","Tu ne bois pas d'eau."],["Ils achètent des bouteilles.","Ils n'achètent pas de bouteilles."],["Je prends un café.","Je ne prends pas de café."],["Elle mange du fromage.","Elle ne mange pas de fromage."],["Nous avons des biscuits.","Nous n'avons pas de biscuits."],["Il achète de l'huile.","Il n'achète pas d'huile."]]},
+{title:"Q.",instruction:"Transformer les phrases à la forme négative :",full:true,items:[
+["Tu prends une salade.","Tu ne prends pas de salade."],["Elle boit du jus de fruits.","Elle ne boit pas de jus de fruits."],["Nous achetons des tomates.","Nous n'achetons pas de tomates."],["Je mange du chocolat.","Je ne mange pas de chocolat."],["Ils prennent des desserts.","Ils ne prennent pas de desserts."],["Il y a une orange dans le panier.","Il n'y a pas d'orange dans le panier."],["Il y a du sucre dans le café.","Il n'y a pas de sucre dans le café."],["Nous avons de la farine.","Nous n'avons pas de farine."],["Elle achète un gâteau.","Elle n'achète pas de gâteau."],["Tu prends des œufs.","Tu ne prends pas d'œufs."]]},
+{title:"R.",instruction:"Complétez avec les articles définis : le, la, l’, les.",items:[
+["Je n'aime pas ___ café.","le"],["Elle ne déteste pas ___ chocolat.","le"],["Nous n'aimons pas ___ viande.","la"],["Il ne prend pas ___ bus.","le"],["Tu n'aimes pas ___ légumes.","les"],["Je ne préfère pas ___ thé.","le"],["Elle ne déteste pas ___ poisson.","le"],["Nous n'aimons pas ___ desserts.","les"],["Il ne préfère pas ___ restaurant.","le"],["Tu n'aimes pas ___ musique.","la"]]},
+{title:"S.",heading:"Le pronom EN",instruction:"Complétez les réponses avec le pronom en. Respectez la quantité indiquée dans la réponse.",items:[
+["Tu prends du café ? Oui, j'___ prends.","en"],["Elle mange de la soupe ? Oui, elle ___ mange.","en"],["Vous buvez de l'eau ? Oui, nous ___ buvons.","en"],["Il achète du fromage ? Oui, il ___ achète.","en"],["Tu manges des pâtes ? Oui, j'___ mange.","en"],["Ils prennent du thé ? Oui, ils ___ prennent.","en"],["Elle achète de la farine ? Oui, elle ___ achète.","en"],["Vous voulez du sucre ? Oui, nous ___ voulons.","en"],["Il boit du lait ? Oui, il ___ boit.","en"],["Tu prends de la salade ? Oui, j'___ prends.","en"]]},
+{title:"T.",heading:"Le pronom EN",instruction:"Complétez les réponses avec le pronom en. Respectez la quantité indiquée dans la réponse :",items:[
+["Elle mange du chocolat ? Oui, elle ___ mange.","en"],["Nous achetons des pommes ? Oui, nous ___ achetons.","en"],["Il prend de l'huile ? Oui, il ___ prend.","en"],["Tu veux des fraises ? Oui, j'___ veux.","en"],["Ils achètent du beurre ? Oui, ils ___ achètent.","en"],["Tu as une pomme ? Oui, j'___ ai une.","en"],["Elle achète un citron ? Oui, elle ___ achète un.","en"],["Vous avez des bouteilles ? Oui, nous ___ avons.","en"],["Il prend un dessert ? Oui, il ___ prend un.","en"],["Tu achètes des biscuits ? Oui, j'___ achète.","en"],["Elle commande une pizza ? Oui, elle ___ commande une.","en"],["Ils ont des tomates ? Oui, ils ___ ont.","en"],["Vous prenez un café ? Oui, nous ___ prenons un.","en"],["Tu as une orange ? Oui, j'___ ai une.","en"],["Il achète des œufs ? Oui, il ___ achète.","en"]]},
+{title:"U.",heading:"Le pronom EN",instruction:"Répondre négativement avec EN",items:[
+["Tu prends du café ? Non, je n'___ prends pas.","en"],["Elle mange de la viande ? Non, elle n'___ mange pas.","en"],["Vous achetez des fraises ? Non, nous n'___ achetons pas.","en"],["Il boit de l'eau ? Non, il n'___ boit pas.","en"],["Tu as une pomme ? Non, je n'___ ai pas.","en"],["Elle achète un gâteau ? Non, elle n'___ achète pas.","en"],["Ils prennent des desserts ? Non, ils n'___ prennent pas.","en"],["Vous avez du lait ? Non, nous n'___ avons pas.","en"],["Il mange du fromage ? Non, il n'___ mange pas.","en"],["Tu veux des biscuits ? Non, je n'___ veux pas.","en"]]},
+{title:"V.",heading:"Le pronom EN",instruction:"Répondre avec une quantité",items:[
+["Tu as des pommes ? Oui, j'___ ai beaucoup.","en"],["Elle achète du lait ? Oui, elle ___ achète un litre.","en"],["Vous avez des œufs ? Oui, nous ___ avons une douzaine.","en"],["Tu veux du sucre ? Oui, j'___ veux un peu.","en"],["Il achète des tomates ? Oui, il ___ achète un kilo.","en"],["Elle mange des biscuits ? Oui, elle ___ mange trois.","en"],["Vous prenez du fromage ? Oui, nous ___ prenons un peu.","en"],["Tu as des oranges ? Oui, j'___ ai assez.","en"],["Il achète du beurre ? Oui, il ___ achète une demi-livre.","en"],["Elle boit de l'eau ? Oui, elle ___ boit beaucoup.","en"]]},
+{title:"W.",heading:"Le pronom EN",instruction:"Transformer les réponses avec EN",sub:"Consigne : Remplacez noms soulignés par le pronom en. Exemple : Vous prenez un taxi pour aller à l'aéroport. Vous en prenez pour aller à l'aéroport.",full:true,items:[
+["Je mange du pain au petit-déjeuner.","J'en mange au petit-déjeuner."],["Elle achète une robe au magasin.","Elle en achète au magasin."],["Nous buvons de l'eau après le sport.","Nous en buvons après le sport."],["Tu prends des pommes au marché.","Tu en prends au marché."],["Il mange du fromage avec du pain.","Il en mange avec du pain."],["Vous achetez de la salade pour le déjeuner.","Vous en achetez pour le déjeuner."],["Elles prennent un bus pour aller à l'école.","Elles en prennent pour aller à l'école."],["Je voudrais un café, s'il vous plaît.","J'en voudrais, s'il vous plaît."],["Elle boit du lait le matin.","Elle en boit le matin."],["Nous achetons des tomates au marché.","Nous en achetons au marché."]]},
+{title:"X.",instruction:"Les règles du pluriel et les exceptions",sub:"Complétez les phrases en mettant les noms entre parenthèses au pluriel. Faites attention aux terminaisons et aux exceptions.",items:[
+["J'achète deux (pomme) ___.","pommes"],["Elle prend trois (orange) ___.","oranges"],["Nous avons quatre (assiette) ___.","assiettes"],["Il achète des (bouteille) ___.","bouteilles"],["Tu prends des (tomate) ___.","tomates"],["Elle mange des (banane) ___.","bananes"],["Nous achetons des (carotte) ___.","carottes"],["Il y a des (client) ___ au marché.","clients"],["Je voudrais deux (café) ___.","cafés"],["Ils commandent des (dessert) ___.","desserts"]]},
+{title:"Y.",instruction:"Complétez les phrases en mettant les noms entre parenthèses au pluriel. Faites attention aux terminaisons et aux exceptions.",items:[
+["J'ai deux (prix) ___.","prix"],["Il y a trois (nez) ___ sur ce dessin.","nez"],["Elle achète deux (choix) ___ de fromages.","choix"],["Nous avons plusieurs (tapis) ___.","tapis"],["Les (voix) ___ sont agréables.","voix"],["Il y a deux (gaz) ___ différents.","gaz"],["Les (souris) ___ sont petites.","souris"],["J'achète trois (radis) ___.","radis"],["Les (pays) ___ sont différents.","pays"],["Nous avons deux (bras) ___.","bras"]]},
+{title:"Z.",instruction:"Complétez les phrases en mettant les noms entre parenthèses au pluriel. Faites attention aux terminaisons et aux exceptions.",items:[
+["Il y a deux (gâteau) ___.","gâteaux"],["Nous achetons des (morceau) ___ de fromage.","morceaux"],["Les (bateau) ___ sont au port.","bateaux"],["Elle achète deux (chapeau) ___.","chapeaux"],["Les (cheveu) ___ sont courts.","cheveux"],["Il y a des (jeu) ___ dans la boîte.","jeux"],["Nous regardons les (oiseau) ___.","oiseaux"],["Les (tableau) ___ sont beaux.","tableaux"],["Il y a plusieurs (feu) ___ dans la ville.","feux"],["Elle achète des (noyau) ___ de fruits.","noyaux"]]},
+{title:"I.",instruction:"Complétez les phrases en mettant les noms entre parenthèses au pluriel. Faites attention aux terminaisons et aux exceptions.",items:[
+["Mettez les noms entre parenthèses au pluriel.","Mettez les noms entre parenthèses au pluriel."],["Il achète deux (pneu) ___.","pneus"],["Les (landau) ___ sont dans le magasin.","landaus"],["Les yeux sont (bleu) ___.","bleus"],["Nous achetons deux (pneu) ___ pour la voiture.","pneus"],["Nous avons plusieurs (tapis) ___.","tapis"],["Les (voix) ___ sont agréables.","voix"],["Les (émeu) ___ sont de grands oiseaux.","émeus"],["Nous avons quatre (assiette) ___.","assiettes"],["Il y a deux (gaz) ___ différents.","gaz"]]},
+{title:"II.",instruction:"Complétez les phrases en mettant les noms entre parenthèses au pluriel.",sub:"Les noms terminés par -al : -aux",items:[
+["Les (journal) ___ sont sur la table.","journaux"],["Les (animal) ___ sont dans le parc.","animaux"],["Les (cheval) ___ mangent de l'herbe.","chevaux"],["Les (hôpital) ___ sont dans la ville.","hôpitaux"],["Les (journal) ___ sont intéressants.","journaux"],["Certains (cristal) ___sont précieux.","cristaux"],["Les (général) ___ arrivent.","généraux"],["Les (local) ___ sont grands.","locaux"],["Les (végétal) ___ sont importants.","végétaux"],["Certains (canal)___ sont dangereux.","canaux"]]},
+{title:"III.",instruction:"Complétez les phrases en mettant les noms entre parenthèses au pluriel.",sub:"Les exceptions des noms terminés par –al :",items:[
+["Les (festival) ___ sont très populaires.","festivals"],["Les (carnaval) ___ sont amusants.","carnavals"],["Les (chacal) ___ sont des animaux.","chacals"],["Les (récital) ___ sont intéressants.","récitals"],["Les (régal) ___ sont délicieux.","régals"],["Les (bal) ___ sont organisés en été.","bals"]]},
+{title:"IV.",instruction:"Complétez les phrases en mettant les noms entre parenthèses au pluriel.",sub:"Les noms terminés par -ou : ajouter –s ou –x",items:[
+["Les (trou) ___ sont petits.","trous"],["Elle achète des (clou) ___.","clous"],["Les (cou) ___ sont longs.","cous"],["Nous avons plusieurs (verrou) ___.","verrous"],["Les (fou) ___ sont dans cette histoire.","fous"],["Elle achète des (bijou) ___.","bijoux"],["Je prépare une soupe avec des (chou) ___.","choux"],["Les (genou) ___ sont fragiles.","genoux"],["Les (hibou) ___ vivent dans la forêt.","hiboux"],["Les enfants jouent avec leurs (joujou) ___.","joujoux"],["Il y a des (caillou) ___ dans le jardin.","cailloux"]]}
+];
+const root=document.getElementById("exercises");
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+sections.forEach((sec,si)=>{
+ const section=document.createElement("section"); section.id="part-"+si;
+ let heading=sec.heading?`<h2>${sec.heading}</h2>`:"";
+ let html=heading+`<h2>${sec.title}</h2><p class="instructions">${sec.instruction}</p>`;
+ if(sec.choices) html+=`<p class="choices">${sec.choices}</p>`;
+ if(sec.sub) html+=`<p class="instructions">${sec.sub}</p>`;
+ html+="<ol>";
+ sec.items.forEach((item,i)=>{
+   let text=item[0], answer=item[1];
+   if(sec.full){
+     html+=`<li>${escapeHtml(text)}<br><input class="answer long" type="text" autocomplete="off" aria-label="Réponse ${i+1}" data-answer="${escapeHtml(answer)}"></li>`;
+   } else {
+     const number=sec.numbers?sec.numbers[i]:null;
+     const size=answer.length>10?"medium":"short";
+     const replaced=escapeHtml(text).replace("___",`<input class="answer ${size}" type="text" autocomplete="off" aria-label="Réponse ${i+1}" data-answer="${escapeHtml(answer)}">`);
+     html+=`<li>${number?number+". ":""}${replaced}</li>`;
+   }
+ });
+ html+=`</ol><button class="check" type="button">Vérifiez mes réponses</button><span class="result" aria-live="polite"></span>`;
+ section.innerHTML=html; root.appendChild(section);
+ const btn=section.querySelector(".check");
+ btn.addEventListener("click",()=>{
+   const inputs=[...section.querySelectorAll("input.answer")];let score=0;
+   inputs.forEach(input=>{
+     const normalize=s=>s.trim().toLocaleLowerCase("fr").replace(/[’‘]/g,"'").replace(/\s+/g," ");
+     const expected=normalize(input.dataset.answer);
+     const actual=normalize(input.value);
+     const ok=actual===expected;
+     input.classList.toggle("correct",ok);input.classList.toggle("wrong",!ok);
+     if(ok)score++;
+   });
+   const result=section.querySelector(".result");
+   result.textContent=`${score} / ${inputs.length} réponse(s) correcte(s).`;
+   result.className="result "+(score===inputs.length?"good":"bad");
+ });
+});
+</script>
+</body></html>
